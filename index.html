@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kantor Pos Comal — Profil Cabang</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent: #ff7f00;
+      --accent-2: #ff5500;
+      --muted: #1f1f1f;
+      --bg: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #000;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+      padding-bottom: 4rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem
+    }
+
+    header {
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(5px);
+      z-index: 40
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .brand {
+      display: flex;
+      gap: .75rem;
+      align-items: center
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.125rem
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1rem;
+      list-style: none;
+      padding: 0;
+      margin: 0
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600
+    }
+
+    nav a:hover {
+      color: var(--accent)
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 2rem;
+      align-items: center;
+      padding: 2.5rem 0
+    }
+
+    .hero-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 2rem
+    }
+
+    .hero h2 {
+      margin: 0 0 .5rem;
+      font-size: 2rem
+    }
+
+    .lead {
+      color: var(--muted);
+      margin-bottom: 1rem
+    }
+
+    .cta-row {
+      display: flex;
+      gap: .75rem
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .7rem 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-2)
+    }
+
+    .btn-ghost {
+      border: 2px solid var(--accent);
+      background: white;
+      color: var(--accent)
+    }
+
+    .btn-ghost:hover {
+      background: var(--accent);
+      color: white
+    }
+
+    section {
+      margin-top: 2rem
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem
+    }
+
+    .card {
+      background: #fff;
+      padding: 1.25rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05)
+    }
+
+    .card h3 {
+      margin: 0 0 .5rem
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: .95rem
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem
+    }
+
+    .service {
+      padding: 1rem;
+      border-radius: 10px;
+      border: 2px solid var(--accent);
+      background: white
+    }
+
+    .service strong {
+      color: var(--accent)
+    }
+
+    .service h4 {
+      margin: .25rem 0 0
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 1rem;
+      align-items: start
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem
+    }
+
+    label {
+      font-size: .85rem;
+      color: var(--muted)
+    }
+
+    input,
+    textarea {
+      padding: .75rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: .95rem
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding: 2rem 0;
+      color: #555;
+      border-top: 1px solid #eee
+    }
+
+    .small {
+      font-size: .85rem
+    }
+
+    /* Profile-specific */
+    .profile-hero {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1rem;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+
+    .building-photo {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #eee
+    }
+
+    .head-card {
+      display: flex;
+      gap: 1rem;
+      align-items: center
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem
+    }
+
+    .staff {
+      display: flex;
+      gap: .75rem;
+      align-items: center;
+      padding: .75rem;
+      border-radius: 10px;
+      border: 1px solid #f0f0f0
+    }
+
+    .staff img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #faf4ef
+    }
+
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0
+    }
+
+    .info-list li {
+      margin-bottom: .5rem
+    }
+
+    @media (max-width:980px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .profile-hero {
+        grid-template-columns: 1fr
+      }
+
+      .contact {
+        grid-template-columns: 1fr
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .services {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .staff-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .hero-image-container {
+        display: none
+      }
+
+      .hero-image-container img {
+        display: none
+      }
+    }
+
+    @media (max-width:640px) {
+      .btn-menu {
+        display: block !important
+      }
+
+      nav ul {
+        display: none
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr
+      }
+
+      .services {
+        grid-template-columns: 1fr
+      }
+
+      .staff-grid {
+        grid-template-columns: 1fr
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+        font-size: 16px
+      }
+
+      .hero {
+        padding: 1.5rem 0
+      }
+
+      .container {
+        padding: 1rem
+      }
+    }
+
+    /* Mobile Menu Styles */
+    .btn-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--muted);
+      cursor: pointer
+    }
+
+    .mobile-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s
+    }
+
+    .mobile-overlay.active {
+      opacity: 1;
+      pointer-events: all
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      bottom: 0;
+      width: 280px;
+      background: #fff;
+      z-index: 100;
+      transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 1.5rem;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1)
+    }
+
+    .drawer.active {
+      left: 0
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem
+    }
+
+    .drawer a {
+      display: block;
+      padding: .75rem 0;
+      border-bottom: 1px solid #f5f5f5;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600
+    }
+
+    .drawer a:hover {
+      color: var(--accent)
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">KP</div>
+        <div>
+          <h1>Kantor Pos Comal</h1>
+          <div class="small muted">Layanan Prima untuk Pemalang & Sekitarnya</div>
+        </div>
+      </div>
+      <button class="btn-menu" onclick="toggleDrawer()">☰</button>
+      <nav>
+        <ul>
+          <li><a href="#profil">Profil</a></li>
+          <li><a href="#layanan">Layanan</a></li>
+          <li><a href="#staff">Tim Kami</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:1.25rem">
+
+    <!-- HERO SECTION -->
+    <section id="profil" class="card"
+      style="margin-top:1rem; border:none; box-shadow:none; padding:0; background:transparent">
+      <div class="profile-hero">
+        <div>
+          <img class="building-photo" src="img/building.png" alt="Kantor Pos Comal">
+          <h2 style="margin-top:1rem;color:var(--accent);">Selamat Datang di Kantor Pos Comal</h2>
+          <p class="muted">
+            Kantor Pos Comal berdiri pada tahun 1998 untuk melayani wilayah Pemalang dan sekitarnya.
+            Sejak awal berdiri, kami berkembang menjadi titik layanan penting untuk pengiriman paket antar kota
+            dan layanan pembayaran bagi masyarakat.
+          </p>
+
+          <div style="display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap">
+            <a class="btn btn-primary" href="#contact">Hubungi Kami</a>
+            <a class="btn btn-ghost" href="#layanan">Lihat Layanan</a>
+          </div>
+        </div>
+
+        <!-- INFO SIDEBAR -->
+        <aside class="card" style="padding:1rem">
+          <div style="margin-bottom:1rem">
+            <h4 style="margin:0 0 .5rem">Informasi Cabang</h4>
+            <ul class="info-list">
+              <li><strong>Alamat:</strong> Jl. Jendral Sudirman No. 1, Purwoharjo, Comal, Kab. Pemalang, Jawa Tengah
+                52363</li>
+              <li><strong>Telepon:</strong> (0283) xxxxx (Cek di lokasi)</li>
+              <li><strong>Jam Operasional:</strong><br><span class="muted">Senin–Kamis 07:30–15:00<br>Jumat
+                  07:30–11:30<br>Sabtu 08:00–13:00<br>Minggu: Tutup</span></li>
+              <li><strong>Email:</strong> comal@kantorpos.co.id</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 style="margin:0 0 .5rem">Kepala Kantor</h4>
+            <div class="head-card">
+              <img src="img/avatar.png" alt="Iwan Susandi"
+                style="width:84px;height:84px;border-radius:8px;object-fit:cover;border:1px solid #eee">
+              <div>
+                <div style="font-weight:700">Iwan Susandi</div>
+                <div class="muted">Kepala Kantor</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LAYANAN SECTION -->
+    <section id="layanan">
+      <h3 style="margin-bottom:1rem">Layanan Kami</h3>
+      <div class="services">
+        <div class="service">
+          <strong>Pengiriman</strong>
+          <h4>Pos Kilat Khusus</h4>
+          <p class="muted small">Layanan kiriman cepat dengan jangkauan luas.</p>
+        </div>
+        <div class="service">
+          <strong>Logistik</strong>
+          <h4>Kargo & Logistik</h4>
+          <p class="muted small">Solusi kiriman barang berat dan besar.</p>
+        </div>
+        <div class="service">
+          <strong>Keuangan</strong>
+          <h4>Pembayaran PPOB</h4>
+          <p class="muted small">Bayar listrik, air, dan tagihan lainnya.</p>
+        </div>
+        <div class="service">
+          <strong>Uang</strong>
+          <h4>Wesel Instan</h4>
+          <p class="muted small">Kirim uang cepat dan aman.</p>
+        </div>
+        <div class="service">
+          <strong>Bisnis</strong>
+          <h4>E-commerce</h4>
+          <p class="muted small">Fulfillment dan COD untuk online shop.</p>
+        </div>
+        <div class="service">
+          <strong>Jempuran</strong>
+          <h4>Pick-up Service</h4>
+          <p class="muted small">Kami jemput paket ke lokasi Anda.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem">
+        <h4>Fasilitas Cabang</h4>
+        <ul style="column-count:2; margin-top:0.5rem; padding-left:1.2rem; color:var(--muted)">
+          <li>Parkir kendaraan luas</li>
+          <li>Loket prioritas lansia & Ibu Hamil</li>
+          <li>Ruang tunggu ber-AC</li>
+          <li>Layanan pick-up paket</li>
+          <li>Akses kursi roda</li>
+          <li>Toilet & Musholla</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STAFF SECTION -->
+    <section id="staff" style="margin-top:2rem">
+      <h3>Tim & Karyawan</h3>
+      <div class="staff-grid">
+        <!-- Staff 1 -->
+        <div class="staff">
+          <img src="img/avatar.png" alt="Siti Nurhaliza">
+          <div>
+            <div style="font-weight:700">Siti Nurhaliza</div>
+            <div class="muted" style="font-size:.9rem">Supervisor Pelayanan</div>
+          </div>
+        </div>
+        <!-- Staff 2 -->
+        <div class="staff">
+          <img src="img/avatar.png" alt="Budi Hartono">
+          <div>
+            <div style="font-weight:700">Budi Hartono</div>
+            <div class="muted" style="font-size:.9rem">Staff Loket 1</div>
+          </div>
+        </div>
+        <!-- Staff 3 -->
+        <div class="staff">
+          <img src="img/avatar.png" alt="Rina Kurnia">
+          <div>
+            <div style="font-weight:700">Rina Kurnia</div>
+            <div class="muted" style="font-size:.9rem">Admin Pengiriman</div>
+          </div>
+        </div>
+        <!-- Staff 4 -->
+        <div class="staff">
+          <img src="img/avatar.png" alt="Agus Salim">
+          <div>
+            <div style="font-weight:700">Agus Salim</div>
+            <div class="muted" style="font-size:.9rem">Kurir Senior</div>
+          </div>
+        </div>
+        <!-- Staff 5 -->
+        <div class="staff">
+          <img src="img/avatar.png" alt="Maya Putri">
+          <div>
+            <div style="font-weight:700">Maya Putri</div>
+            <div class="muted" style="font-size:.9rem">Customer Service</div>
+          </div>
+        </div>
+        <!-- Staff 6 -->
+        <div class="staff">
+          <img src="img/avatar.png" alt="Teguh Prasetya">
+          <div>
+            <div style="font-weight:700">Teguh Prasetya</div>
+            <div class="muted" style="font-size:.9rem">Teknisi IT</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" style="margin-top:2rem">
+      <h3>Hubungi Kami</h3>
+      <div class="contact" style="margin-top:1rem">
+        <div class="card">
+          <h4>Kirim Pesan</h4>
+          <p class="muted" style="margin-bottom:1rem">Punya pertanyaan? Kirim pesan kepada kami.</p>
+          <form onsubmit="event.preventDefault();alert('Pesan terkirim ke Kantor Pos Comal!');">
+            <label>Nama Lengkap</label>
+            <input required placeholder="Nama Anda">
+            <label>Email / WhatsApp</label>
+            <input required placeholder="Kontak yang bisa dihubungi">
+            <label>Pesan</label>
+            <textarea required placeholder="Tulis pesan Anda di sini..."></textarea>
+            <button class="btn btn-primary" style="margin-top:.5rem">Kirim Pesan</button>
+          </form>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h4>Sosial Media</h4>
+            <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem">
+              <a class="btn btn-ghost" href="#">Facebook</a>
+              <a class="btn btn-ghost" href="#">Instagram</a>
+              <a class="btn btn-ghost" href="#">WhatsApp</a>
+            </div>
+
+            <h4>Lokasi</h4>
+            <div style="width:100%;height:300px;border-radius:8px;overflow:hidden;margin-bottom:0.5rem">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.9346906831147!2d109.53009017356501!3d-6.8984147675056215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6fd8faffffffe9%3A0xc85362df8ad505eb!2sKantor%20Pos%20Comal!5e0!3m2!1sid!2sid!4v1765547746196!5m2!1sid!2sid"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="small muted" style="margin-top:.5rem">Jl. Jendral Sudirman No. 1, Purwoharjo, Comal</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container"
+        style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+        <div class="small muted">© 2024 Kantor Pos Comal. All Rights Reserved.</div>
+        <div class="small muted">Melayani Sepenuh Hati</div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-overlay" onclick="toggleDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div class="brand">
+        <div class="logo">KP</div><strong>Menu</strong>
+      </div>
+      <button onclick="toggleDrawer()" style="background:none;border:none;font-size:1.5rem">&times;</button>
+    </div>
+    <a href="#profil" onclick="toggleDrawer()">Profil</a>
+    <a href="#layanan" onclick="toggleDrawer()">Layanan</a>
+    <a href="#staff" onclick="toggleDrawer()">Tim Kami</a>
+    <a href="#contact" onclick="toggleDrawer()">Kontak</a>
+  </div>
+
+  <script>
+    function toggleDrawer() {
+      const overlay = document.querySelector('.mobile-overlay');
+      const drawer = document.getElementById('drawer');
+      if (overlay && drawer) {
+        overlay.classList.toggle('active');
+        drawer.classList.toggle('active');
+      }
+    }
+  </script>
+</body>
+
+</html>
